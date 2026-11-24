@@ -1,7 +1,6 @@
 from shazamio_core.shazamio_core import SearchParams, SignatureError
 
-from .api import Shazam
-from .client import HTTPClient
+from .client import Shazam
 from .enums import Device, GenreMusic
 from .exceptions import (
     BadPayload,
@@ -9,28 +8,31 @@ from .exceptions import (
     NotFound,
     RateLimited,
     ShazamError,
+    TransportError,
 )
-from .geo import GeoService
-from .schemas.charts import ChartTrack
-from .schemas.models import ResponseTrack, TrackInfo, YoutubeData
-from .serializers import Serialize
+from .models import ChartTrack, ResponseTrack, TrackInfo, YoutubeData
+from .retry import Retry
+from .transport import AiohttpTransport, Request, Response, Transport
 
 __all__ = [
+    "AiohttpTransport",
     "BadPayload",
     "BadResponse",
     "ChartTrack",
     "Device",
     "GenreMusic",
-    "GeoService",
-    "HTTPClient",
     "NotFound",
     "RateLimited",
+    "Request",
+    "Response",
     "ResponseTrack",
+    "Retry",
     "SearchParams",
-    "Serialize",
     "Shazam",
     "ShazamError",
     "SignatureError",
     "TrackInfo",
+    "Transport",
+    "TransportError",
     "YoutubeData",
 ]

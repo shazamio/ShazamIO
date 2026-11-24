@@ -4,13 +4,14 @@ from uuid import UUID
 
 from pydantic import AliasPath, BaseModel, ConfigDict, Field
 
-from shazamio.misc import ShazamUrl
+from shazamio._urls import YOUTUBE_VIDEO_URL
 
 __all__ = [
     "ActionModel",
     "ArtistSection",
     "BaseIdTypeModel",
     "BeaconDataLyricsSection",
+    "ChartTrack",
     "HubProvider",
     "HubProviderAction",
     "LocationModel",
@@ -34,6 +35,14 @@ __all__ = [
 
 _SPOTIFY: Final[str] = "SPOTIFY"
 _SPOTIFY_SEARCH: Final[str] = "spotify:search:"
+
+
+class ChartTrack(BaseModel):
+    """One row of a chart. Three columns is everything Shazam publishes."""
+
+    rank: int
+    artist: str
+    title: str
 
 
 class ShareModel(BaseModel):
@@ -234,18 +243,19 @@ class TrackInfo(BaseModel):
         return None
 
     def __short_uri(self) -> str | None:
-        if self.spotify_uri:
-            return self.spotify_uri.split(_SPOTIFY_SEARCH)[1]
+        if self.spotify_uri is None:
+            return None
 
-        return None
+        _, found, query = self.spotify_uri.partition(_SPOTIFY_SEARCH)
+        return query if found else None
 
     def __youtube_link(self) -> str:
-        for section in self.sections:
+        for section in self.sections or ():
             if type(section) is VideoSection:
                 return section.youtube_url
 
-        # Shazam no longer sends the section: see `ShazamUrl.YOUTUBE_VIDEO`.
-        return ShazamUrl.YOUTUBE_VIDEO.format(
+        # Shazam no longer sends the section: see `YOUTUBE_VIDEO_URL`.
+        return YOUTUBE_VIDEO_URL.format(
             track_id=self.key,
             query=quote_plus(f'{self.subtitle} "{self.title}"'),
         )

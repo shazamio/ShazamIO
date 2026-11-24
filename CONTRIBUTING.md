@@ -27,7 +27,8 @@ lists which. Every pull request runs the suite on each supported interpreter.
 
 `just test` never reaches the network. A test that calls Shazam or Apple is
 marked `@pytest.mark.vcr` and replays the answers recorded for it, one cassette
-per test under `tests/cassettes/<module>/<test>.yaml`. Any other test that
+per test under `tests/cassettes/<module>/<test>.yaml`, or
+`<Class>.<test>.yaml` for a test inside a class. Any other test that
 tries to connect fails with `RuntimeError: Network is disabled`; only
 `127.0.0.1` is allowed, for the local test server.
 
@@ -50,7 +51,7 @@ says why:
 
 - Request headers are dropped, so nothing a request carries is committed.
 - Response headers are kept only where the library reads them
-  (`Content-Type`, `Location`). The rest are CDN details that change on every
+  (`Content-Type`, `Location`, `Retry-After`). The rest are CDN details that change on every
   recording, and some name the edge nearest to whoever recorded.
 - HTML bodies are emptied; the library reads only their status and headers.
 - `429` responses are left out, so replay does not sleep through retries.
@@ -68,8 +69,9 @@ the library, re-record, and commit both.
 
 ## When a method returns nothing
 
-Shazam's API is undocumented and moves without notice. `just probe` asks every
-URL the library calls what it answers, one request at a time, and marks each one
+Shazam's API is undocumented and moves without notice. `just probe` runs every
+public `Shazam` method against the live service, one request at a time, prints
+a status line for each answer and the start of the last one, and marks each call
 that does not answer as expected. Paste its output into the issue.
 
 ## Dependency constraints

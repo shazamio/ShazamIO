@@ -1,4 +1,4 @@
-from enum import Enum, StrEnum
+from enum import StrEnum
 
 __all__ = [
     "Device",
@@ -12,7 +12,7 @@ class Device(StrEnum):
     WEB = "web"
 
 
-class GenreMusic(Enum):
+class GenreMusic(StrEnum):
     POP = "pop"
     HIP_HOP_RAP = "hip-hop-rap"
     DANCE = "dance"

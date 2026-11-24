@@ -7,6 +7,7 @@ __all__ = [
     "NotFound",
     "RateLimited",
     "ShazamError",
+    "TransportError",
 ]
 
 
@@ -14,10 +15,23 @@ class ShazamError(Exception):
     """Base of every error the library raises on purpose."""
 
 
+class TransportError(ShazamError):
+    """The request got no answer: a refused connection, a reset, a timeout.
+
+    The transport's own error is the `__cause__`.
+    """
+
+
 class BadResponse(ShazamError):
     """The service answered with something other than the API answer."""
 
-    def __init__(self, message: str, *, url: str, status: int) -> None:
+    def __init__(
+        self,
+        message: str,
+        *,
+        url: str,
+        status: int,
+    ) -> None:
         super().__init__(message)
         self._url = url
         self._status = status
@@ -53,4 +67,4 @@ class BadPayload(ShazamError):
 
 
 class NotFound(ShazamError, LookupError):
-    """A country, city or Apple id the service does not know."""
+    """A country, city, Apple id or track the service does not know."""
