@@ -21,5 +21,5 @@ jobs:
     - name: Build and publish
       run: |
         uv version "$(git describe --tags --abbrev=0)"
-        uv build
+        uv build --force-pep517
         uv publish --username ${{ secrets.PYPI_USERNAME }} --password ${{ secrets.PYPI_PASSWORD }}
