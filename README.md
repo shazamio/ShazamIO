@@ -2,7 +2,7 @@
 <a href="https://pypi.org/project/shazamio/"><img src="https://badge.fury.io/py/shazamio.svg" alt="PyPI version"></a>
 <a href="https://pepy.tech/projects/shazamio"><img src="https://pepy.tech/badge/shazamio" alt="Downloads"></a>
 <a href="https://pepy.tech/projects/shazamio"><img src="https://pepy.tech/badge/shazamio/month" alt="Downloads per month"></a>
-<a href="https://github.com/shazamio/ShazamIO/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/shazamio/ShazamIO.svg" alt="License"></a>
+<a href="https://github.com/shazamio/ShazamIO/blob/HEAD/LICENSE.txt"><img src="https://img.shields.io/github/license/shazamio/ShazamIO.svg" alt="License"></a>
 <br><br>
 
   <img width="1000" src="https://user-images.githubusercontent.com/64792903/109359596-ca561a00-7896-11eb-9c93-9cf1f283b1a5.png">

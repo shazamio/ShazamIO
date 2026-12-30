@@ -64,9 +64,9 @@ jobs:
       - name: Build the sdist and wheel
         run: just build
 
-  # The one check `master` is meant to require: every matrix entry is a check
-  #  of its own, so requiring them by name would break on the next interpreter
-  #  added.
+  # The one check the default branch is meant to require: every matrix entry is
+  #  a check of its own, so requiring them by name would break on the next
+  #  interpreter added.
   gate:
     name: CI
     needs: [lint, test, build]

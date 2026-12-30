@@ -1,14 +1,12 @@
 name: Dependabot auto-merge
 
-# Every Dependabot bump lands by itself once `CI` passes. The `master` ruleset
-#  requiring the `CI` check is what holds the merge until then. Without that
-#  rule the step fails and nothing merges; with "Allow auto-merge" off in the
-#  repository settings it fails on a pull request still waiting for `CI`.
+# Every Dependabot bump lands by itself once `CI` passes. The default branch's
+#  ruleset requiring the `CI` check is what holds the merge until then. Without
+#  that rule the step fails and nothing merges; with "Allow auto-merge" off in
+#  the repository settings it fails on a pull request still waiting for `CI`.
 #  https://github.com/github/docs/blob/602021b0ba16b4a90e9c0a962a67ca9744eac82e/content/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions.md?plain=1#L153-L190
 on:
   pull_request:
-    branches:
-      - "master"
 
 permissions: {}
 
@@ -48,7 +46,7 @@ jobs:
       #  be merged now; a rerun after `CI` passed then lands the bump instead of
       #  failing with `Pull request is in unstable status`. While no check is
       #  required every pull request is such, so the step first fails unless
-      #  `master` requires `CI`.
+      #  the base branch requires `CI`.
       #  https://github.com/cli/cli/blob/ec5b512045db67e5a2a4ff4a1b02660b2fb24390/pkg/cmd/pr/merge/merge.go#L826-L833
       #  https://github.com/github/docs/blob/b1cce113b64ba25d6c42021e91d788c3adbed6bc/data/reusables/pull_requests/auto-merge-requires-branch-protection.md?plain=1#L2
       #
@@ -73,7 +71,7 @@ jobs:
           #    to merge an Actions bump that edits `.github/workflows/`.
           #    https://github.com/kairos-io/packages/actions/runs/36784840467/job/110123662107
           #  - Its merge starts no `push` run, so `codeql.yml` never scans
-          #    `master` right after a bump lands.
+          #    the default branch right after a bump lands.
           #    https://github.com/github/docs/blob/ae648a1d328cb15fb173e80984aac748cf4b5af2/data/reusables/actions/actions-do-not-trigger-workflows.md
           #
           # Dependabot runs see Dependabot secrets only, so the token lives there

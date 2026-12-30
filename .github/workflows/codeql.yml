@@ -1,10 +1,10 @@
 name: "CodeQL"
 
 on:
+  # The one line naming the default branch: renaming the branch means editing it too.
   push:
-    branches: [ "master" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "master" ]
   schedule:
     - cron: "59 10 * * 3"
 
