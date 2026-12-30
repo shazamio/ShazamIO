@@ -46,6 +46,10 @@ format:
     uv run ruff check --fix-only .
     uv run ruff format .
 
+[group("check")]
+[doc("Run everything CI runs")]
+ci: lint test build
+
 [group("test")]
 [doc("Run the test suite offline, replaying the recorded answers in `tests/cassettes/`")]
 test *args:
@@ -84,6 +88,16 @@ test-floor:
 probe:
     uv run python scripts/probe_endpoints.py
 
-[group("check")]
-[doc("Run everything CI runs")]
-ci: lint test
+# Without `--force-pep517` uv builds with the backend bundled in itself whenever
+#  the range admits it, so a `uv_build` release that breaks the build would
+#  never be tried here.
+#  https://github.com/astral-sh/uv/blob/5fa93ac02c84eea0a6dd6eb672562b94d79a75a6/crates/uv-build-backend/src/metadata.rs#L246-L254
+#
+# The wheel is then imported in an environment of its own, `-I` keeping the
+#  checkout's `shazamio/` off the path, so a backend that packs the wrong files
+#  fails here too.
+[group("build")]
+[doc("Build the sdist and wheel into `dist/` with the `uv_build` that `pyproject.toml` declares, then import the wheel")]
+build:
+    uv build --force-pep517 --clear
+    uv run --isolated --no-project --with dist/*.whl python -I -c 'import importlib.resources; from shazamio import Shazam; assert importlib.resources.files("shazamio").joinpath("py.typed").is_file()'

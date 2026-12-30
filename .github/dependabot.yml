@@ -11,6 +11,11 @@ updates:
    schedule:
      interval: weekly
 
+   # Same 7 days as the `uv` entry below, since `CI` never builds the
+   #  devcontainer and its bumps merge unread.
+   cooldown:
+     default-days: 7
+
  - package-ecosystem: "github-actions"
    # `/` reaches `.github/workflows` and a root `action.yml` only, which left
    #  `setup-uv` in `setup-just` on `v10.0.1` while `build.yml` moved to
@@ -26,8 +31,9 @@ updates:
    cooldown:
      default-days: 7
    # One pull request a week for every minor and patch bump; a major gets a pull
-   #  request of its own, for a person to read. A dependency lands in the first
-   #  group it matches, so `codeql-action` stays above `actions`.
+   #  request of its own, so one that fails `CI` holds back nothing else. A
+   #  dependency lands in the first group it matches, so `codeql-action` stays
+   #  above `actions`.
    #  https://github.com/github/docs/blob/602021b0ba16b4a90e9c0a962a67ca9744eac82e/content/code-security/reference/supply-chain-security/dependabot-options-reference.md#L326-L339
    groups:
      # Every level: a bump of one sub-action alone fails with `Loaded a
@@ -65,8 +71,8 @@ updates:
        patterns:
          - "*"
        # Every `uv_build` bump keeps a pull request of its own: Dependabot reads
-       #  `0.12` to `0.13` as a minor, and a new series needs the manual check
-       #  in `pyproject.toml`.
+       #  `0.12` to `0.13` as a minor, and a new series that breaks the build
+       #  fails `just build` alone.
        #  https://github.com/github/docs/blob/602021b0ba16b4a90e9c0a962a67ca9744eac82e/content/code-security/reference/supply-chain-security/dependabot-options-reference.md#L115
        exclude-patterns:
          - "uv-build"

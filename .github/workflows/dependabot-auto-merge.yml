@@ -1,11 +1,9 @@
 name: Dependabot auto-merge
 
-# A minor or patch `uv` or Actions bump from Dependabot lands by itself once
-#  `CI` passes, see the step's conditions below for what stays manual. The
-#  `master` ruleset requiring the `CI` check is what holds the merge until then.
-#  Without that rule the step fails and nothing merges; with "Allow auto-merge"
-#  off in the repository settings it fails on a pull request still waiting for
-#  `CI`.
+# Every Dependabot bump lands by itself once `CI` passes. The `master` ruleset
+#  requiring the `CI` check is what holds the merge until then. Without that
+#  rule the step fails and nothing merges; with "Allow auto-merge" off in the
+#  repository settings it fails on a pull request still waiting for `CI`.
 #  https://github.com/github/docs/blob/602021b0ba16b4a90e9c0a962a67ca9744eac82e/content/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions.md?plain=1#L153-L190
 on:
   pull_request:
@@ -32,20 +30,18 @@ jobs:
       contents: write # merge the pull request
       pull-requests: write # merge the pull request
     steps:
-      # `update-type` is the highest bump in the pull request, so one major inside
-      #  a group keeps the whole group for a person to read.
-      #  https://github.com/dependabot/fetch-metadata/blob/25dd0e34f4fe68f24cc83900b1fe3fe149efef98/README.md?plain=1#L66-L67
-      - name: Read what the pull request bumps
-        id: metadata
+      # The job's `if:` checks who opened the pull request; this step fails
+      #  unless its first commit is Dependabot's own, signed, so a commit pushed
+      #  in its place never merges unread.
+      #  https://github.com/dependabot/fetch-metadata/blob/25dd0e34f4fe68f24cc83900b1fe3fe149efef98/src/dependabot/verified_commits.ts#L38-L54
+      - name: Check the pull request comes from Dependabot
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
-      # `uv` and Actions bumps only: `CI` never builds the devcontainer. Of the
-      #  pinned actions `CI` runs only `actions/checkout`, `astral-sh/setup-uv`
-      #  and `extractions/setup-just`, so a bump of any other one is held by
-      #  `CI` passing, not by running it.
-      #
-      # A major can break what `CI` never runs: `build.yml` runs on a release
-      #  only. `uv-build` is skipped at any level, see `.github/dependabot.yml`.
+      # Every bump, majors and `uv-build` included: `CI` running the tests and
+      #  building the package is what holds a bad one back. `CI` never builds
+      #  the devcontainer nor runs an action only another workflow uses
+      #  (`codeql.yml`, `cassettes.yml`), so such a bump merges without `CI`
+      #  having run it.
       #
       # On a pull request GitHub reports as `CLEAN` or `UNSTABLE`, `gh pr merge
       #  --auto` merges at once, since GitHub refuses auto-merge on one that can
@@ -59,12 +55,6 @@ jobs:
       # `MERGE`, not squash: Dependabot's commit message is already a
       #  Conventional Commit, so it lands as is.
       - name: Merge now, or once `CI` passes
-        if: >-
-          (steps.metadata.outputs.package-ecosystem == 'uv'
-          || steps.metadata.outputs.package-ecosystem == 'github_actions')
-          && !contains(steps.metadata.outputs.dependency-names, 'uv-build')
-          && (steps.metadata.outputs.update-type == 'version-update:semver-minor'
-          || steps.metadata.outputs.update-type == 'version-update:semver-patch')
         run: |
           required=$(gh api "repos/$REPO/rules/branches/$BASE" \
             --jq '.[] | select(.type == "required_status_checks")
