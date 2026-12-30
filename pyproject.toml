@@ -88,7 +88,7 @@ exclude-newer-package = { shazamio-core = false }
 #  the newest one. `just build` builds on every pull request with the newest
 #  release in the range that `exclude-newer` admits.
 #  https://docs.astral.sh/uv/concepts/build-backend/
-requires = ["uv_build>=0.13.0,<0.14"]
+requires = ["uv_build>=0.13.0,<0.15"]
 build-backend = "uv_build"
 
 # The package is a flat `shazamio/` directory, not the `src/` layout the backend
