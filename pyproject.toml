@@ -55,6 +55,10 @@ hooks = [
     "pre-commit>=3.2.0",
 ]
 tests = [
+    # 6.4 is the first to read `[tool.coverage]` from `pyproject.toml` on 3.11
+    #  without the `toml` extra: 6.3 stops with `Can't read 'pyproject.toml'
+    #  without TOML support`.
+    "coverage>=6.4",
     # The oldest release `pytest-asyncio` below can run on; the suite passes there.
     "pytest>=7.0.0",
     # The session-scoped async fixtures error at teardown on 0.23.2 and hit
@@ -104,6 +108,10 @@ addopts = ["-ra", "--block-network", "--allowed-hosts=127.0.0.1"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+# Measure the package by name, wherever it is installed from.
+source = ["shazamio"]
 
 [tool.ruff]
 target-version = "py311"

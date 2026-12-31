@@ -56,6 +56,12 @@ test *args:
     uv run pytest {{ args }}
 
 [group("test")]
+[doc("Run the test suite under coverage, and write `coverage.xml` for SonarQube Cloud")]
+testcov *args:
+    uv run coverage run -m pytest {{ args }}
+    uv run coverage xml
+
+[group("test")]
 [doc("Record the missing cassettes against the real services, keeping the rest")]
 test-update *args:
     uv run pytest --record-mode=once {{ args }}

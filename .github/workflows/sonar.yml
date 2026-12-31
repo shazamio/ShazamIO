@@ -1,0 +1,60 @@
+name: Sonar
+
+# The default branch is analyzed as the baseline a pull request is compared to.
+#  `on.push.branches` cannot name the default branch without spelling it, so the
+#  job's `if` compares against it instead.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sonar:
+    # A fork's pull request gets no repository secret, so it is not analyzed.
+    if: >-
+      (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch)
+      || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+
+    runs-on: ubuntu-latest
+
+    # Only the scan step gets the token itself; the rest, the tests and every
+    #  installed package included, see only whether it is set.
+    env:
+      HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+
+    steps:
+      # The full history lets SonarQube Cloud tell new code from old by blame.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Every step below is skipped until the `SONAR_TOKEN` secret exists, and
+      #  on Dependabot's pull requests, which read Dependabot secrets instead of
+      #  the repository's; this step says so on the run's summary page.
+      #  https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions#accessing-secrets
+      - name: Say why nothing is analyzed
+        if: env.HAS_SONAR_TOKEN != 'true'
+        run: echo "::notice title=SonarQube Cloud skipped::Nothing was analyzed, because the SONAR_TOKEN secret is empty here. Add it under Settings, Secrets and variables, Actions; Dependabot's pull requests never see it."
+
+      - name: Install uv and just
+        if: env.HAS_SONAR_TOKEN == 'true'
+        uses: ./.github/actions/setup-just
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        if: env.HAS_SONAR_TOKEN == 'true'
+        run: just install
+
+      - name: Run the tests under coverage
+        if: env.HAS_SONAR_TOKEN == 'true'
+        run: just testcov
+
+      - name: Analyze with SonarQube Cloud
+        if: env.HAS_SONAR_TOKEN == 'true'
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
