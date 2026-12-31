@@ -1,0 +1,50 @@
+name: Bug report
+description: shazamio raised an error, returned the wrong thing or returned nothing
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you called, what you expected back, and what came back instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The shortest code that shows it. Replace proxy addresses and credentials with placeholders.
+      render: python
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback
+      description: The whole traceback, if there was one.
+      render: text
+
+  - type: textarea
+    id: probe
+    attributes:
+      label: Output of `just probe`
+      description: When a method returns nothing, what `just probe` prints in a clone of the repository; the section "When a method returns nothing" of CONTRIBUTING.md says how to run it.
+      render: text
+
+  - type: input
+    id: version
+    attributes:
+      label: shazamio version
+      description: What `python -c "import importlib.metadata; print(importlib.metadata.version('shazamio'))"` prints.
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version and operating system
+      placeholder: Python 3.13 on Ubuntu 24.04
+    validations:
+      required: true
