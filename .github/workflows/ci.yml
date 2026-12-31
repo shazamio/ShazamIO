@@ -64,12 +64,25 @@ jobs:
       - name: Build the sdist and wheel
         run: just build
 
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and just
+        uses: ./.github/actions/setup-just
+
+      - name: Build the documentation site
+        run: just docs-build
+
   # The one check `master` is meant to require: every matrix entry is a check
   #  of its own, so requiring them by name would break on the next interpreter
   #  added.
   gate:
     name: CI
-    needs: [lint, test, build]
+    needs: [lint, test, build, docs]
     if: always()
     runs-on: ubuntu-latest
     steps:

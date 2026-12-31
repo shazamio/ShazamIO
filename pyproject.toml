@@ -24,7 +24,7 @@ classifiers = [
 #  library's upper caps conflict with everything else in a consumer's
 #  environment, so a cap needs a reason.
 dependencies = [
-    # `ClientSession(proxy=...)`, the proxy route the README shows, is new in
+    # `ClientSession(proxy=...)`, the proxy route `docs/client.md` shows, is new in
     #  3.11: 3.10.11 raises `TypeError: ClientSession.__init__() got an
     #  unexpected keyword argument 'proxy'`.
     "aiohttp>=3.11",
@@ -39,6 +39,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/shazamio/ShazamIO"
+Documentation = "https://shazamio.github.io/ShazamIO/"
 Repository = "https://github.com/shazamio/ShazamIO"
 Issues = "https://github.com/shazamio/ShazamIO/issues"
 
@@ -70,6 +71,11 @@ tests = [
 ]
 lint = [
     "ruff>=0.16.10",
+]
+docs = [
+    # The releases the site was built with; nothing older was measured.
+    "mkdocstrings-python>=2.0.12",
+    "zensical>=0.1.7",
 ]
 
 # Supply-chain safety net: only resolve packages published at least 7 days ago,

@@ -1,0 +1,1 @@
+::: shazamio.exceptions
