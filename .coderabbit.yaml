@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+reviews:
+  # `assertive` gives the most feedback; drop to `chill` or `quiet` if the
+  #  noise outweighs the signal.
+  #  https://docs.coderabbit.ai/reference/configuration#param-reviews-profile
+  profile: assertive
+
+  # The summary goes into CodeRabbit's own comment, so the pull request
+  #  description stays as its author wrote it.
+  high_level_summary_in_walkthrough: true
+
+  # Only pull requests into the default branch are reviewed by default; `.*`
+  #  adds stacked ones, which target another branch. Dependabot's bumps merge
+  #  by themselves once `CI` passes, so nobody would read a review of them.
+  #  https://docs.coderabbit.ai/pr-reviews/when-reviews-run
+  auto_review:
+    base_branches:
+      - ".*"
+
+    ignore_usernames:
+      - "dependabot[bot]"
+
+  # The cassettes are recorded Shazam answers, rewritten whole by
+  #  `just test-rerecord`, so CodeRabbit skips them; a person still checks a
+  #  new one for anything personal, as `CONTRIBUTING.md` asks.
+  path_filters:
+    - "!tests/cassettes/**"
