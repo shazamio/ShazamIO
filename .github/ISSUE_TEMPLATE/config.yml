@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/shazamio/ShazamIO/discussions/categories/q-a
+    about: Ask how to do something in Discussions.
+
+  - name: Security vulnerability
+    url: https://github.com/shazamio/ShazamIO/security/advisories/new
+    about: Report privately. If this page does not open, SECURITY.md says what to do instead.

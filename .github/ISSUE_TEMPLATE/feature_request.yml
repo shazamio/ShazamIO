@@ -1,0 +1,17 @@
+name: Feature request
+description: Something shazamio should do that it does not
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: What you want to get from Shazam, not the method you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today
+      description: How you work around it now, if at all.

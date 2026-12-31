@@ -17,14 +17,17 @@ repos:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
 
-  # `dependabot.yml` and `.coderabbit.yaml` are the configuration files nothing
-  #  else here parses, and neither service rejects a misspelled key before it
-  #  runs. The workflows are covered by `actionlint` below, which reads them anyway and
-  #  rejects more than a schema can express.
+  # `dependabot.yml`, `.coderabbit.yaml`, the issue forms and their `config.yml` are
+  #  the configuration files nothing else here parses, and none of the services
+  #  reading them rejects a misspelled key before it runs. The workflows are covered
+  #  by `actionlint` below, which reads them anyway and rejects more than a schema
+  #  can express.
   - repo: https://github.com/python-jsonschema/check-jsonschema
     rev: 0.38.0
     hooks:
       - id: check-dependabot
+      - id: check-github-issue-config
+      - id: check-github-issue-forms
 
       - id: check-jsonschema
         name: Validate .coderabbit.yaml
