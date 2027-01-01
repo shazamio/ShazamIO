@@ -14,8 +14,13 @@ async def main() -> None:
         if out.track is None:
             return
 
+        # The endpoint goes through spells of answering an empty `204` for every
+        #  track, songs with a video included, and the call then returns `None`.
         video = await shazam.get_youtube_data(link=out.track.youtube_link)
-        print(video.uri)  # https://youtu.be/6dYWe1c3OyU?autoplay=1
+        if video is None:
+            print("no video this time")
+        else:
+            print(video.uri)  # https://youtu.be/6dYWe1c3OyU?autoplay=1
 
 
 asyncio.run(main())
