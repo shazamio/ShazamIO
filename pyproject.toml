@@ -34,7 +34,7 @@ dependencies = [
     "pydantic>=2.2.0",
     # The sibling crate is released in lockstep with this package and bumped by
     #  hand; an exact pin ships the one pair that was tested together.
-    "shazamio-core==2.0.0",
+    "shazamio-core==2.1.0",
 ]
 
 [project.urls]
