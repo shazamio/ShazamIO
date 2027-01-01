@@ -45,7 +45,7 @@ Not every key carries over. Top-level keys stay as attributes or in
 `model_extra`, but the `images`, `hub` and `artists` objects keep only the
 values the model reads (`photo_url`, `apple_music_url`, `ringtone`,
 `providers`, `artist_id`), so `out.track.images.background` raises
-`AttributeError`. [What the track methods return](README.md#-what-the-track-methods-return)
+`AttributeError`. [What the track methods return](https://shazamio.github.io/ShazamIO/tracks/#what-the-track-methods-return)
 says which values those are.
 
 ```python

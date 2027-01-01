@@ -48,7 +48,7 @@ format:
 
 [group("check")]
 [doc("Run everything CI runs")]
-ci: lint test build
+ci: lint test build docs-build
 
 [group("test")]
 [doc("Run the test suite offline, replaying the recorded answers in `tests/cassettes/`")]
@@ -93,6 +93,17 @@ test-floor:
 [doc("Ask every Shazam URL the library calls what it answers; live, never part of `ci`")]
 probe:
     uv run python scripts/probe_endpoints.py
+
+[group("docs")]
+[doc("Build the documentation site into `site/`, failing on a broken page, anchor or menu entry")]
+docs-build:
+    uv run --group docs zensical build --clean --strict
+    uv run python scripts/check_site_links.py
+
+[group("docs")]
+[doc("Serve the documentation site at `http://localhost:8000`, rebuilt on every change")]
+docs-serve:
+    uv run --group docs zensical serve
 
 # Without `--force-pep517` uv builds with the backend bundled in itself whenever
 #  the range admits it, so a `uv_build` release that breaks the build would

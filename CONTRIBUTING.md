@@ -78,3 +78,12 @@ that does not answer as expected. Paste its output into the issue.
 
 Do not add or raise a bound by guessing. `pyproject.toml` documents what its
 constraints mean, and `just test-floor` measures them.
+
+## Documentation
+
+The site at https://shazamio.github.io/ShazamIO/ is built from `docs/` by
+[Zensical](https://zensical.org/), and its API reference from the docstrings
+under `src/`. `just docs-serve` previews it and `just docs-build` builds it,
+failing on a link to a page or an anchor that does not exist. The pages include
+`README.md`, `MIGRATION.md`, `CHANGELOG.md` and this file, so a link in them
+points at a full URL rather than at another Markdown file.

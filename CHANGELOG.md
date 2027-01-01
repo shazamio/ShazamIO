@@ -5,7 +5,7 @@ Releases before 0.10.0 are described on the
 
 ## 0.10.0 (unreleased)
 
-This release breaks the API. [`MIGRATION.md`](MIGRATION.md) shows the move in
+This release breaks the API. [The upgrade guide](https://shazamio.github.io/ShazamIO/migration/) shows the move in
 code and lists every change.
 
 ### Changed

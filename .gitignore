@@ -63,3 +63,6 @@ docs/html
 
 # pynev
 .python-version
+
+# The documentation site, written by `just docs-build`
+/site/

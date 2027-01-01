@@ -1,0 +1,6 @@
+/* On a wide screen a name in the first column of a table reads as one word; on a phone it may wrap, so the table fits. */
+@media screen and (min-width: 60em) {
+  td:first-child code {
+    white-space: nowrap;
+  }
+}

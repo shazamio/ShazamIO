@@ -1,0 +1,81 @@
+[project]
+site_name = "ShazamIO"
+site_description = "Asynchronous Python client for the Shazam API: recognize a song, read a track, fetch the charts"
+site_url = "https://shazamio.github.io/ShazamIO/"
+repo_url = "https://github.com/shazamio/ShazamIO"
+repo_name = "shazamio/ShazamIO"
+# The pages include these files whole, so `zensical serve` rebuilds when they change.
+watch = ["README.md", "MIGRATION.md", "CHANGELOG.md", "CONTRIBUTING.md", "src"]
+extra_css = ["stylesheets/extra.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "Recognize a song" = "recognize.md" },
+  { "Tracks" = "tracks.md" },
+  { "Charts" = "charts.md" },
+  { "The client" = "client.md" },
+  { "Errors" = "errors.md" },
+  { "Testing" = "testing.md" },
+  { "Upgrading from 0.9" = "migration.md" },
+  { "API reference" = [
+    { "Shazam" = "api/client.md" },
+    { "Models" = "api/models.md" },
+    { "Enums" = "api/enums.md" },
+    { "Errors" = "api/exceptions.md" },
+    { "Retries" = "api/retry.md" },
+    { "Transports" = "api/transport.md" },
+  ] },
+  { "Changelog" = "changelog.md" },
+  { "Contributing" = "contributing.md" },
+]
+
+[project.theme]
+icon.logo = "lucide/audio-lines"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.top",
+  "navigation.tracking",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+# The docstrings under `src/` write `:param:` and `:raises:` fields.
+docstring_style = "sphinx"
+members_order = "source"
+show_root_heading = true
+show_signature_annotations = true
+separate_signature = true
+show_source = false
+# Most models carry no docstring of their own, and their fields are the reference.
+show_if_no_docstring = true
+merge_init_into_class = true
+# Private names, the pydantic machinery every model inherits and the module
+#  loggers stay out.
+filters = ["!^_", "!^model_", "!^logger$"]
+
+[project.markdown_extensions]
+admonition = {}
+pymdownx.highlight = {}
+pymdownx.superfences = {}
+toc.permalink = true
+pymdownx.snippets.check_paths = true

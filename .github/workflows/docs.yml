@@ -1,0 +1,55 @@
+name: Docs
+
+# Publishes the site of the default branch to GitHub Pages. Pull requests build
+#  it in `CI`, which gates the merge, so this runs only once a change has landed.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time, and a newer push waits instead of cancelling one
+#  half way through. The group is per branch: a group holds one pending run, so
+#  a shared one let a skipped run of another branch cancel a waiting deployment.
+#  https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Compared by expression, so the workflow needs no edit when the default
+    #  branch is renamed.
+    if: github.ref_name == github.event.repository.default_branch
+
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and just
+        uses: ./.github/actions/setup-just
+
+      - name: Build the documentation site
+        run: just docs-build
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
