@@ -40,8 +40,8 @@ jobs:
       # Every bump, majors and `uv-build` included: `CI` running the tests and
       #  building the package is what holds a bad one back. `CI` never builds
       #  the devcontainer nor runs an action only another workflow uses
-      #  (`codeql.yml`, `cassettes.yml`), so such a bump merges without `CI`
-      #  having run it.
+      #  (`codeql.yml`, `cassettes.yml`, `sonar.yml`), so such a bump merges
+      #  without `CI` having run it.
       #
       # On a pull request GitHub reports as `CLEAN` or `UNSTABLE`, `gh pr merge
       #  --auto` merges at once, since GitHub refuses auto-merge on one that can
